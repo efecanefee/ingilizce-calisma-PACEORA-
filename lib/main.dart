@@ -9,6 +9,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/celebration.dart';
+import 'app/companion_scope.dart';
 import 'app/constants.dart';
 import 'app/error_reporting.dart';
 import 'app/home_widget_sync.dart';
@@ -18,6 +19,7 @@ import 'app/router.dart';
 import 'app/sounds.dart';
 import 'app/splash.dart';
 import 'app/theme.dart';
+import 'data/companion.dart';
 import 'data/gemini_service.dart';
 import 'data/providers.dart';
 import 'data/reminder_service.dart';
@@ -191,9 +193,12 @@ class _PaceoraAppState extends ConsumerState<PaceoraApp>
       // Seviye/rozet kutlaması her ekranın üstünde gösterilebilsin.
       builder: (context, child) {
         Motion.reduced = MediaQuery.disableAnimationsOf(context);
-        return SplashOverlay(
-          enabled: widget.showSplash,
-          child: CelebrationHost(child: MascotPrecache(child: child!)),
+        return CompanionScope(
+          companion: ref.watch(companionProvider),
+          child: SplashOverlay(
+            enabled: widget.showSplash,
+            child: CelebrationHost(child: MascotPrecache(child: child!)),
+          ),
         );
       },
       // Saat seçici, iletişim kutuları vb. sistem metinleri Türkçe olsun.

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/avatar.dart';
 import '../../app/badge_medal.dart';
+import '../../app/companion_scope.dart';
 import '../../app/constants.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
@@ -284,7 +285,7 @@ class _WardrobeCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Pace'in dolabı",
+                      context.say("Pace'in dolabı"),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),

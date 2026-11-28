@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'companion.dart';
 
 /// Hatırlatma bildiriminin metni.
 class ReminderContent {
@@ -16,6 +17,12 @@ class ReminderContent {
 
   final String title;
   final String body;
+
+  /// Metinlerdeki "Pace" adını seçili arkadaşa çevirir.
+  ReminderContent sayFor(Companion companion) => ReminderContent(
+    title: companion.say(title),
+    body: companion.say(body),
+  );
 }
 
 /// Seriye göre kişisel hatırlatma metni.

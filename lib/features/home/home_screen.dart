@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/avatar.dart';
+import '../../app/companion_scope.dart';
 import '../../app/constants.dart';
 import '../../app/error_view.dart';
 import '../../app/feature_colors.dart';
@@ -321,7 +322,7 @@ class _PaceBubble extends ConsumerWidget {
       now: clock.now(),
     );
     return Semantics(
-      label: 'Pace diyor ki: $message',
+      label: context.say('Pace diyor ki: $message'),
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
@@ -363,7 +364,7 @@ class _HeroPace extends ConsumerWidget {
     // Pace'e dokununca dolabı açılır.
     return Semantics(
       button: true,
-      label: "Pace'in dolabını aç",
+      label: context.say("Pace'in dolabını aç"),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => showWardrobeSheet(context),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/companion_scope.dart';
 import '../../../app/constants.dart';
 import '../../../app/logo.dart';
 import '../../../app/motion.dart';
@@ -43,7 +44,7 @@ class AboutGroup extends StatelessWidget {
             SettingsTile(
               icon: Icons.waving_hand_rounded,
               title: 'Tanıtımı yeniden izle',
-              subtitle: 'Pace sekmeleri sana tekrar gezdirsin',
+              subtitle: context.say('Pace sekmeleri sana tekrar gezdirsin'),
               onTap: () => ProviderScope.containerOf(
                 context,
                 listen: false,

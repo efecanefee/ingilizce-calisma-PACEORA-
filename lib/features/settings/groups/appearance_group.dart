@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/companion_card.dart';
 import '../../../app/motion.dart';
 import '../../../app/theme.dart';
+import '../../../data/companion.dart';
 import '../../../data/settings_providers.dart';
 import '../settings_section.dart';
 import '../widgets/settings_group.dart';
 import '../widgets/settings_tile.dart';
 
-/// GÖRÜNÜM: tema, vurgu rengi, titreşim ve ses.
+/// GÖRÜNÜM: çalışma arkadaşı, tema, vurgu rengi, titreşim ve ses.
 class AppearanceGroup extends ConsumerWidget {
   const AppearanceGroup({super.key});
 
@@ -25,9 +27,34 @@ class AppearanceGroup extends ConsumerWidget {
     final haptics = ref.watch(hapticsProvider);
     final sounds = ref.watch(soundsProvider);
 
+    final companion = ref.watch(companionProvider);
+
     return SettingsGroup(
       section: SettingsSection.appearance,
       children: [
+        SettingsTile(
+          icon: Icons.pets_rounded,
+          title: 'Çalışma arkadaşın',
+          subtitle: companion.displayName,
+          below: Row(
+            children: [
+              for (final c in Companion.values) ...[
+                if (c != Companion.values.first) const SizedBox(width: 12),
+                Expanded(
+                  child: CompanionCard(
+                    companion: c,
+                    selected: c == companion,
+                    mascotSize: 76,
+                    onTap: () {
+                      Haptics.tap();
+                      ref.read(companionProvider.notifier).choose(c);
+                    },
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
         SettingsTile(
           icon: Icons.contrast_rounded,
           title: 'Tema',
