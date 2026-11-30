@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/celebration.dart';
 import 'app/constants.dart';
+import 'app/emoji_reaction.dart';
 import 'app/error_reporting.dart';
 import 'app/home_widget_sync.dart';
 import 'app/mascot.dart';
@@ -193,7 +194,9 @@ class _PaceoraAppState extends ConsumerState<PaceoraApp>
         Motion.reduced = MediaQuery.disableAnimationsOf(context);
         return SplashOverlay(
           enabled: widget.showSplash,
-          child: CelebrationHost(child: MascotPrecache(child: child!)),
+          child: CelebrationHost(
+            child: EmojiReactionHost(child: MascotPrecache(child: child!)),
+          ),
         );
       },
       // Saat seçici, iletişim kutuları vb. sistem metinleri Türkçe olsun.

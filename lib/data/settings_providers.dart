@@ -367,7 +367,7 @@ class ExtraNotificationsNotifier extends Notifier<ExtraNotifications> {
           id: NotificationIds.wordOfDay,
           at: next,
           content: ReminderContent(
-            title: 'Günün kelimesi: ${word.word}',
+            title: '📖 Günün kelimesi: ${word.word}',
             body: '${word.meaning} — bugün bir cümlede kullanmayı dene!',
           ),
         );

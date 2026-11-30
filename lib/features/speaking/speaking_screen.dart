@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/emoji_reaction.dart';
 import '../../app/error_view.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
@@ -164,6 +165,7 @@ class _SessionState extends ConsumerState<_Session> {
       await HardWords.record(ref.read(sharedPreferencesProvider), score);
     }
     Sounds.answer(correct: score.passed);
+    EmojiReactions.answer(correct: score.passed);
     if (score.passed) {
       Haptics.success();
       if (_passed.add(_index)) {

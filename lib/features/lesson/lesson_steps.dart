@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../app/emoji_reaction.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
 import '../../app/theme.dart';
@@ -135,6 +136,7 @@ class ChoiceQuestionCard extends StatelessWidget {
 
   void _select(String option) {
     Sounds.answer(correct: option.toLowerCase() == answer.toLowerCase());
+    EmojiReactions.answer(correct: option.toLowerCase() == answer.toLowerCase());
     onSelected(option);
   }
 
@@ -543,6 +545,7 @@ class _TranslateQuestionCardState extends State<TranslateQuestionCard> {
   void _submit(String value) {
     if (value.trim().isEmpty) return;
     Sounds.answer(correct: widget.item.isCorrect(value));
+    EmojiReactions.answer(correct: widget.item.isCorrect(value));
     widget.onSubmit(value);
   }
 }

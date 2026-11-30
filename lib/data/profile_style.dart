@@ -9,11 +9,54 @@ import 'rewards.dart';
 /// Yalnızca süs olduğu için veritabanında değil SharedPreferences'ta durur
 /// (`profile_` önekli anahtarlar; "Her şeyi sıfırla" bunları da siler).
 
-/// Seçilebilir avatarlar.
-const avatarEmojis = [
-  '🦊', '🐼', '🦉', '🐯', '🐨', '🐸', '🐙', '🦁', //
-  '🐧', '🐺', '🦄', '🐝', '🐬', '🐢', '🐱', '🐶',
+/// Avatar kategorileri: profil düzenleyicide sekme sekme gösterilir.
+const avatarCategories = <(String, List<String>)>[
+  (
+    'Hayvanlar',
+    [
+      '🦊', '🐼', '🦉', '🐯', '🐨', '🐸', '🐙', '🦁', //
+      '🐧', '🐺', '🦄', '🐝', '🐬', '🐢', '🐱', '🐶',
+      '🐰', '🐻', '🐵', '🦋', '🐳', '🦒', '🐘', '🦜',
+    ],
+  ),
+  (
+    'Yüzler',
+    [
+      '😀', '😎', '🤓', '🥳', '🤩', '😇', '🤠', '🥸', //
+      '🤖', '👽', '👻', '😺',
+    ],
+  ),
+  (
+    'Spor',
+    [
+      '⚽', '🏀', '🏐', '🎾', '🏈', '⚾', '🏓', '🥊', //
+      '🏆', '🥇', '🛹', '🏄',
+    ],
+  ),
+  (
+    'Araçlar',
+    [
+      '🏎️', '🚗', '🚙', '🏍️', '🚀', '✈️', '🚂', '🚲', //
+    ],
+  ),
+  (
+    'Yiyecek',
+    [
+      '🍕', '🍔', '🍩', '🍓', '🍉', '🍦', '🌮', '🍣', //
+      '🧋', '🍫',
+    ],
+  ),
+  (
+    'Doğa',
+    [
+      '🌈', '⭐', '🌙', '☀️', '🔥', '⚡', '🌸', '🍀', //
+      '🌊', '🪐',
+    ],
+  ),
 ];
+
+/// Seçilebilir bütün avatarlar (kayıtlı seçimi doğrulamak için).
+final avatarEmojis = [for (final (_, list) in avatarCategories) ...list];
 
 /// Avatar arka plan renkleri.
 const avatarColors = [

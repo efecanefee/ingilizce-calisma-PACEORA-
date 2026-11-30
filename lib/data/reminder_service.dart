@@ -28,7 +28,7 @@ ReminderContent reminderContentFor({required int streak, required int next}) {
   }
   if (next - streak == 1) {
     return ReminderContent(
-      title: 'Bir gün kaldı: $next günlük seri!',
+      title: 'Bir gün kaldı: $next günlük seri! 🎯',
       body: 'Bugünkü dersi yaparsan $next günlük hedefe ulaşıyorsun.',
     );
   }

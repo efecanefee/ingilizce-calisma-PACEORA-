@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/answer_option.dart';
 import '../../app/constants.dart';
+import '../../app/emoji_reaction.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
@@ -126,6 +127,7 @@ class _PlacementSessionState extends ConsumerState<_PlacementSession> {
     if (_picked != null) return;
     Haptics.tap();
     Sounds.answer(correct: _questions[_index].isCorrect(option));
+    EmojiReactions.answer(correct: _questions[_index].isCorrect(option));
     setState(() => _picked = option);
     await Future<void>.delayed(feedbackDelay);
     if (!mounted) return;

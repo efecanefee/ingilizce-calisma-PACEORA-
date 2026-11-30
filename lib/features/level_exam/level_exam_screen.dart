@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/answer_option.dart';
 import '../../app/celebrate_banner.dart';
 import '../../app/constants.dart';
+import '../../app/emoji_reaction.dart';
 import '../../app/error_view.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
@@ -96,6 +97,7 @@ class _ExamState extends ConsumerState<_Exam> {
     Haptics.tap();
     final q = _questions[_answers.length];
     Sounds.answer(correct: q.isCorrect(option));
+    EmojiReactions.answer(correct: q.isCorrect(option));
     setState(() => _picked = option);
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;

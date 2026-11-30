@@ -1,5 +1,18 @@
 # Değişiklik günlüğü
 
+## Yayımlanmamış (emojiler)
+
+### Yeni
+- **Avatar kategorileri:** Hayvanlar, Yüzler, Spor, Araçlar, Yiyecek ve Doğa
+  sekmeleri; 16 avatar 76'ya çıktı.
+- **Her telefonda aynı emojiler:** Uygulamadaki emojiler küçük bir gömülü
+  emoji yazı tipiyle (Noto Color Emoji alt kümesi, ~230 KB) çizilir.
+  Yeni emoji eklenince `tool/emoji_font.py` ile yeniden üretilir.
+- **Tepki emojileri:** Doğru cevapta 🎉 ✨ 💪, yanlışta 🤔 💡 gibi kısa
+  süre beliren bir emoji; seviye, rozet ve seri kutlamalarında alttan
+  yükselen emojiler. "Animasyonları azalt" açıkken gösterilmez.
+- Boş ekran ve bildirim metinlerine emojiler.
+
 ## 1.4.1
 
 ### Yeni

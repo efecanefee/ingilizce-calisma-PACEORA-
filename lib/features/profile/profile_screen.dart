@@ -608,21 +608,9 @@ class _ProfileEditor extends ConsumerWidget {
               const SizedBox(height: 20),
               Text('AVATAR', style: label),
               const SizedBox(height: 10),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final emoji in avatarEmojis)
-                    _Choice(
-                      selected: emoji == style.emoji,
-                      onTap: () => notifier.setEmoji(emoji),
-                      child: Text(
-                        emoji,
-                        textScaler: TextScaler.noScaling,
-                        style: const TextStyle(fontSize: 24),
-                      ),
-                    ),
-                ],
+              _AvatarPicker(
+                selected: style.emoji,
+                onPick: notifier.setEmoji,
               ),
               const SizedBox(height: 20),
               Text('RENK', style: label),
@@ -785,6 +773,70 @@ class _FrameOption extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Kategorilere ayrılmış avatar seçici; seçili avatarın kategorisiyle açılır.
+class _AvatarPicker extends StatefulWidget {
+  const _AvatarPicker({required this.selected, required this.onPick});
+
+  final String selected;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<_AvatarPicker> createState() => _AvatarPickerState();
+}
+
+class _AvatarPickerState extends State<_AvatarPicker> {
+  late int _tab = avatarCategories
+      .indexWhere((c) => c.$2.contains(widget.selected))
+      .clamp(0, avatarCategories.length - 1);
+
+  @override
+  Widget build(BuildContext context) {
+    final (_, emojis) = avatarCategories[_tab];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (i, (name, _)) in avatarCategories.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(name),
+                    selected: i == _tab,
+                    onSelected: (_) => setState(() => _tab = i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        AnimatedSwitcher(
+          duration: Motion.fast,
+          child: Wrap(
+            key: ValueKey(_tab),
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final emoji in emojis)
+                _Choice(
+                  selected: emoji == widget.selected,
+                  onTap: () => widget.onPick(emoji),
+                  child: Text(
+                    emoji,
+                    textScaler: TextScaler.noScaling,
+                    style: const TextStyle(fontSize: 24),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
