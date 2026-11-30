@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import '../app/app_emoji.dart';
 
 /// Hatırlatma bildiriminin metni.
 class ReminderContent {
@@ -28,7 +29,7 @@ ReminderContent reminderContentFor({required int streak, required int next}) {
   }
   if (next - streak == 1) {
     return ReminderContent(
-      title: 'Bir gün kaldı: $next günlük seri! 🎯',
+      title: 'Bir gün kaldı: $next günlük seri! ${Emojis.goal}',
       body: 'Bugünkü dersi yaparsan $next günlük hedefe ulaşıyorsun.',
     );
   }

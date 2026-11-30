@@ -12,6 +12,13 @@
   süre beliren bir emoji; seviye, rozet ve seri kutlamalarında alttan
   yükselen emojiler. "Animasyonları azalt" açıkken gösterilmez.
 - Boş ekran ve bildirim metinlerine emojiler.
+- **Emoji dili:** Her anlam için tek emoji (`Emojis`) ve tek çizim kuralı
+  (`AppEmoji`: sabit boyut ölçeği, yazı büyütmede taşmaz, süs emojileri
+  ekran okuyucuda atlanır).
+- **Avatar araması:** Türkçe adla arama (kedi, araba, pizza…) ve son
+  seçilen avatarlar.
+- **Ayarlar > Görünüm > Tepki emojileri:** Kapalı / Az (yalnızca
+  kutlamalar) / Normal.
 
 ## 1.4.1
 

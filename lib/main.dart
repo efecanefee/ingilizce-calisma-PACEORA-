@@ -167,7 +167,8 @@ class _PaceoraAppState extends ConsumerState<PaceoraApp>
     // Titreşim ve ses tercihleri uygulama genelindeki bayrakları günceller.
     ref
       ..watch(hapticsProvider)
-      ..watch(soundsProvider);
+      ..watch(soundsProvider)
+      ..watch(reactionsProvider);
 
     final accent = ref.watch(accentProvider);
     // Hatırlatma metni seriye göre; bugün çalışıldıysa bugünkü atlanır.

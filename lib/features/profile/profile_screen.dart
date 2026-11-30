@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/app_emoji.dart';
 import '../../app/avatar.dart';
 import '../../app/badge_medal.dart';
 import '../../app/constants.dart';
@@ -610,6 +611,7 @@ class _ProfileEditor extends ConsumerWidget {
               const SizedBox(height: 10),
               _AvatarPicker(
                 selected: style.emoji,
+                recent: style.recent,
                 onPick: notifier.setEmoji,
               ),
               const SizedBox(height: 20),
@@ -777,11 +779,16 @@ class _FrameOption extends StatelessWidget {
   }
 }
 
-/// Kategorilere ayrılmış avatar seçici; seçili avatarın kategorisiyle açılır.
+/// Avatar seçici: arama kutusu, son seçilenler ve kategori sekmeleri.
 class _AvatarPicker extends StatefulWidget {
-  const _AvatarPicker({required this.selected, required this.onPick});
+  const _AvatarPicker({
+    required this.selected,
+    required this.recent,
+    required this.onPick,
+  });
 
   final String selected;
+  final List<String> recent;
   final ValueChanged<String> onPick;
 
   @override
@@ -789,53 +796,98 @@ class _AvatarPicker extends StatefulWidget {
 }
 
 class _AvatarPickerState extends State<_AvatarPicker> {
+  final _search = TextEditingController();
   late int _tab = avatarCategories
-      .indexWhere((c) => c.$2.contains(widget.selected))
+      .indexWhere((c) => c.$2.any((o) => o.emoji == widget.selected))
       .clamp(0, avatarCategories.length - 1);
 
   @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Widget _grid(List<String> emojis, {Key? key}) => Wrap(
+    key: key,
+    spacing: 10,
+    runSpacing: 10,
+    children: [
+      for (final emoji in emojis)
+        _Choice(
+          selected: emoji == widget.selected,
+          onTap: () => widget.onPick(emoji),
+          child: AppEmoji(emoji),
+        ),
+    ],
+  );
+
+  @override
   Widget build(BuildContext context) {
-    final (_, emojis) = avatarCategories[_tab];
+    final theme = Theme.of(context);
+    final query = _search.text;
+    final results = searchAvatars(query);
+    final hint = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final (i, (name, _)) in avatarCategories.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: Text(name),
-                    selected: i == _tab,
-                    onSelected: (_) => setState(() => _tab = i),
+        TextField(
+          controller: _search,
+          onChanged: (_) => setState(() {}),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            isDense: true,
+            prefixIcon: const Icon(Icons.search_rounded),
+            hintText: 'Avatar ara: kedi, araba, pizza…',
+            suffixIcon: query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Aramayı temizle',
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => setState(_search.clear),
                   ),
-                ),
-            ],
           ),
         ),
         const SizedBox(height: 12),
-        AnimatedSwitcher(
-          duration: Motion.fast,
-          child: Wrap(
-            key: ValueKey(_tab),
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final emoji in emojis)
-                _Choice(
-                  selected: emoji == widget.selected,
-                  onTap: () => widget.onPick(emoji),
-                  child: Text(
-                    emoji,
-                    textScaler: TextScaler.noScaling,
-                    style: const TextStyle(fontSize: 24),
+        if (query.trim().isNotEmpty) ...[
+          if (results.isEmpty)
+            Text('"$query" için avatar bulunamadı.', style: hint)
+          else
+            _grid(results),
+        ] else ...[
+          if (widget.recent.length > 1) ...[
+            Text('Son seçilenler', style: hint),
+            const SizedBox(height: 8),
+            _grid(widget.recent),
+            const SizedBox(height: 14),
+          ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final (i, (name, _)) in avatarCategories.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(name),
+                      selected: i == _tab,
+                      onSelected: (_) => setState(() => _tab = i),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
+          const SizedBox(height: 12),
+          AnimatedSwitcher(
+            duration: Motion.fast,
+            child: _grid(
+              [for (final o in avatarCategories[_tab].$2) o.emoji],
+              key: ValueKey(_tab),
+            ),
+          ),
+        ],
       ],
     );
   }

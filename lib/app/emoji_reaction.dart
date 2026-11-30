@@ -2,15 +2,33 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'app_emoji.dart';
 import 'motion.dart';
+
+/// Tepki emojilerinin yoğunluğu.
+enum ReactionLevel {
+  off('Kapalı'),
+  calm('Az'),
+  normal('Normal');
+
+  const ReactionLevel(this.label);
+
+  final String label;
+
+  static ReactionLevel fromName(String? name) =>
+      values.where((l) => l.name == name).firstOrNull ?? normal;
+}
 
 /// Cevap verilince ekranın üst kısmında kısa süre beliren tepki emojisi.
 ///
 /// Sesten bağımsızdır: ses kapalı olsa da görünür. "Animasyonları azalt"
 /// açıksa hiç gösterilmez.
 abstract final class EmojiReactions {
-  static const correctEmojis = ['🎉', '✨', '💪', '🔥', '👏', '🙌'];
-  static const wrongEmojis = ['🤔', '💡', '🙈', '😅'];
+  static const correctEmojis = Emojis.correct;
+  static const wrongEmojis = Emojis.wrong;
+
+  /// Ayarlar > Tepki emojileri.
+  static ReactionLevel level = ReactionLevel.normal;
 
   static final _random = Random();
 
@@ -18,12 +36,14 @@ abstract final class EmojiReactions {
   static final current = ValueNotifier<(String, int)?>(null);
 
   static void answer({required bool correct}) {
+    // "Az" seviyesinde yalnızca kutlamalar; cevap tepkisi yok.
+    if (level != ReactionLevel.normal) return;
     final list = correct ? correctEmojis : wrongEmojis;
     show(list[_random.nextInt(list.length)]);
   }
 
   static void show(String emoji) {
-    if (Motion.reduced) return;
+    if (Motion.reduced || level == ReactionLevel.off) return;
     current.value = (emoji, (current.value?.$2 ?? 0) + 1);
   }
 }
@@ -97,13 +117,7 @@ class _PopState extends State<_Pop> with SingleTickerProviderStateMixin {
           ),
         );
       },
-      child: Center(
-        child: Text(
-          widget.emoji,
-          textScaler: TextScaler.noScaling,
-          style: const TextStyle(fontSize: 56),
-        ),
-      ),
+      child: Center(child: AppEmoji(widget.emoji, size: EmojiSize.hero)),
     );
   }
 }
@@ -124,13 +138,20 @@ class _EmojiRainState extends State<EmojiRain>
   late final _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2800),
-    value: Motion.reduced ? 1 : 0,
+    value: Motion.reduced || EmojiReactions.level == ReactionLevel.off ? 1 : 0,
   )..forward();
 
   late final List<(String, double, double, double, double)> _drops = () {
     final r = Random(11);
     return [
-      for (var i = 0; i < widget.count; i++)
+      for (
+        var i = 0;
+        i <
+            (EmojiReactions.level == ReactionLevel.calm
+                ? widget.count ~/ 2
+                : widget.count);
+        i++
+      )
         (
           widget.emojis[i % widget.emojis.length],
           r.nextDouble(), // x
@@ -172,11 +193,7 @@ class _EmojiRainState extends State<EmojiRain>
                           top: box.maxHeight * (1.05 - t * 1.1),
                           child: Opacity(
                             opacity: t < 0.8 ? 1 : (1 - (t - 0.8) / 0.2),
-                            child: Text(
-                              emoji,
-                              textScaler: TextScaler.noScaling,
-                              style: TextStyle(fontSize: size),
-                            ),
+                            child: AppEmoji(emoji, points: size),
                           ),
                         );
                       }(),
