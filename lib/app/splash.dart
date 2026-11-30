@@ -25,6 +25,10 @@ class SplashOverlay extends StatefulWidget {
   /// Hareket azaltılmışsa yalnızca kısa bir an gösterilir.
   static const reducedDuration = Duration(milliseconds: 700);
 
+  /// Açılış ekranı şu an görünüyor mu. Altındaki ekranlar (ör. isim alanı)
+  /// klavyeyi açılış bitince açmak için dinler.
+  static final showing = ValueNotifier<bool>(false);
+
   @override
   State<SplashOverlay> createState() => _SplashOverlayState();
 }
@@ -41,6 +45,7 @@ class _SplashOverlayState extends State<SplashOverlay>
   @override
   void initState() {
     super.initState();
+    SplashOverlay.showing.value = _visible;
     _exit =
         AnimationController(
           vsync: this,
@@ -48,6 +53,7 @@ class _SplashOverlayState extends State<SplashOverlay>
         )..addStatusListener((status) {
           if (status == AnimationStatus.completed && mounted) {
             setState(() => _visible = false);
+            SplashOverlay.showing.value = false;
           }
         });
   }
@@ -73,6 +79,7 @@ class _SplashOverlayState extends State<SplashOverlay>
   void dispose() {
     _timer?.cancel();
     _exit.dispose();
+    SplashOverlay.showing.value = false;
     super.dispose();
   }
 

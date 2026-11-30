@@ -10,6 +10,7 @@ import '../../app/logo.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
+import '../../app/splash.dart';
 import '../../app/welcome_tour.dart';
 import '../../data/companion.dart';
 import '../../data/level_check.dart';
@@ -53,6 +54,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     super.initState();
     // İsim boşken "Devam" pasif kalsın diye her tuşta yeniden çiz.
     _nameController.addListener(_nameChanged);
+    // Klavye açılış ekranı sürerken açılmasın; açılış bitince isim alanına
+    // odaklanılır.
+    if (SplashOverlay.showing.value) {
+      SplashOverlay.showing.addListener(_focusAfterSplash);
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusName());
+    }
+  }
+
+  final _nameFocus = FocusNode();
+
+  void _focusAfterSplash() {
+    if (SplashOverlay.showing.value) return;
+    SplashOverlay.showing.removeListener(_focusAfterSplash);
+    _focusName();
+  }
+
+  void _focusName() {
+    if (mounted && _step == 0) _nameFocus.requestFocus();
   }
 
   void _nameChanged() {
@@ -77,6 +97,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   void dispose() {
+    SplashOverlay.showing.removeListener(_focusAfterSplash);
+    _nameFocus.dispose();
     _pageController.dispose();
     _nameController.dispose();
     super.dispose();
@@ -188,6 +210,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   children: [
                     _NameStep(
                       controller: _nameController,
+                      focusNode: _nameFocus,
                       companion: ref.watch(companionProvider),
                       guessed: _companionGuessed && !_companionPicked,
                       onPick: _pickCompanion,
@@ -312,12 +335,14 @@ class _StepScaffold extends StatelessWidget {
 class _NameStep extends StatelessWidget {
   const _NameStep({
     required this.controller,
+    required this.focusNode,
     required this.companion,
     required this.guessed,
     required this.onPick,
   });
 
   final TextEditingController controller;
+  final FocusNode focusNode;
   final Companion companion;
 
   /// Seçim addan tahminle geldi; kullanıcıya değiştirebileceği söylenir.
@@ -336,7 +361,7 @@ class _NameStep extends StatelessWidget {
         children: [
           TextField(
             controller: controller,
-            autofocus: true,
+            focusNode: focusNode,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             decoration: const InputDecoration(hintText: 'Adın'),

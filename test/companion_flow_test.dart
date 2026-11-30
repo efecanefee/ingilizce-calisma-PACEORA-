@@ -6,6 +6,7 @@ import 'package:paceora/app/companion_card.dart';
 import 'package:paceora/app/companion_scope.dart';
 import 'package:paceora/app/constants.dart';
 import 'package:paceora/app/mascot.dart';
+import 'package:paceora/app/splash.dart';
 import 'package:paceora/app/theme.dart';
 import 'package:paceora/data/companion.dart';
 import 'package:paceora/data/database.dart';
@@ -77,8 +78,9 @@ void main() {
     });
   });
 
-  testWidgets('isim yazınca arkadaş önceden işaretlenir, elle seçim korunur',
-      (tester) async {
+  testWidgets('isim yazınca arkadaş önceden işaretlenir, elle seçim korunur', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -122,6 +124,38 @@ void main() {
     await _advance(tester);
   });
 
+  testWidgets('açılış ekranı sürerken klavye açılmaz, bitince açılır', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          databaseProvider.overrideWithValue(db),
+        ],
+        child: const PaceoraApp(onboardingDone: false, showSplash: true),
+      ),
+    );
+    await _advance(tester);
+    bool nameFocused() => tester
+        .widget<EditableText>(find.byType(EditableText))
+        .focusNode
+        .hasFocus;
+    expect(nameFocused(), isFalse);
+
+    // Açılış süresi ve kapanış animasyonu biter.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(SplashOverlay.showing.value, isFalse);
+    expect(nameFocused(), isTrue);
+    await _advance(tester);
+  });
+
   testWidgets('CompanionScope metinleri ve maskotu Paci yapar', (tester) async {
     late String said;
     await tester.pumpWidget(
@@ -139,9 +173,6 @@ void main() {
     );
     expect(said, "Paci'nin dolabı");
     final image = tester.widget<Image>(find.byType(Image).first);
-    expect(
-      (image.image as AssetImage).assetName,
-      contains('paci_'),
-    );
+    expect((image.image as AssetImage).assetName, contains('paci_'));
   });
 }
