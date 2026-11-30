@@ -2,11 +2,13 @@
 
 <img src="assets/images/paceora_logo.png" alt="Paceora" width="280">
 <img src="assets/pace/wave.png" alt="Maskot Pace el sallıyor" height="200">
+<img src="assets/paci/wave.png" alt="Pia el sallıyor" height="200">
 
 **Türkçe konuşanlar için günlük İngilizce çalışma uygulaması**
 
 Seviyene göre haftalık program üretir, her gün ne çalışacağını söyler,
-serini (streak) takip eder. Hesap gerekmez; ilerlemen cihazında kalır.
+serini (streak) takip eder. Çalışma arkadaşın Pace ya da Pia hep yanında.
+Hesap gerekmez; ilerlemen cihazında kalır.
 
 **Sürüm 1.4.3** · [Değişiklik günlüğü](CHANGELOG.md)
 
@@ -29,20 +31,26 @@ yapar: adını, seviyeni ve günde kaç dakika ayırabildiğini sorar, sonra **s
 bağlıdır: ilk günden itibaren 7 günlük bloklar halinde ilerler, her günün bir
 dilbilgisi konusu ve bir kelime teması olur.
 
-## 1.4 ile gelenler
+## Son sürümlerde gelenler
 
+**1.4.1 – 1.4.3**
+- **Pace ya da Pia** — çalışma arkadaşını seç; renk, görseller ve metinler ona
+  göre değişir. Türkçe ekler de uyar (Pace'in / Pia'nın).
+- **Emojiler** — 6 kategoride 76 avatar ve Türkçe arama, her telefonda aynı
+  görünen gömülü emoji yazı tipi, doğru/yanlış cevapta ve kutlamalarda tepki
+  emojileri.
+- **Kelime Rallisi seviyene göre** — 8 seviye için 480 kelime; yeni çiftler
+  karışık yerlere gelir, ezberle eşleştirilemez.
+- **Kelime kutusu** — çeviride kullanılan kelimenin üstü çizilir, "Geri al" var.
+- **Yeni sesler** — tok ve net marimba sesleri; bildirimlerin de kendi sesi var.
+
+**1.4**
 - **Anahtarsız yapay zeka** — Firebase AI Logic ile çalışır; kullanıcıdan API
   anahtarı istenmez.
-- **Program ilk günden başlar** — önceki günler "kaçırıldı" sayılmaz.
-- **Aylık takvim** — güne dokun: dersi tekrar çöz, kaçırdığını telafi et ya da
-  konuyu değiştir.
-- **Pace her yerde** — tanıtım turu, 20 yeni poz ve hareketli kutlama.
-- **Türkçe yardım** — ders, hikaye, sohbet, konuşma, yazma ve kartlarda
-  "Türkçesi" düğmesi; çeviri sorularında kelime ipuçları.
-- **Yazma pratiği, seviye atlama sınavı, arama** ve 5 dakikalık "Vaktim az" dersi.
-- **Uyarlanan seviye testi** — sorular cevaplarına göre zorlaşır ya da kolaylaşır.
-- **Sesler** — cevap, bitiş, rozet ve seviye sesleri; üst üste binmez.
-- **Bildirimler ve Android ana ekran widget'ı.**
+- **Program ilk günden başlar**, **aylık takvim** (tekrar çöz, telafi et, konuyu
+  değiştir), **Türkçe yardım** düğmeleri, **yazma pratiği**, **seviye atlama
+  sınavı**, **arama**, **uyarlanan seviye testi**, **bildirimler** ve **Android
+  ana ekran widget'ı**.
 
 Tamamı: [CHANGELOG.md](CHANGELOG.md)
 
@@ -52,7 +60,9 @@ Tamamı: [CHANGELOG.md](CHANGELOG.md)
 - **Kişiye özel program** — Gemini (Flash), seviyene ve sürene göre 7 günlük
   konu akışı üretir; yeni blok gelince program kendiliğinden yenilenir.
 - **Çok adımlı günlük ders** — kelime kartları → boşluk doldurma → Türkçeden
-  İngilizceye çeviri → test. Soru sayısı günlük süreye göre değişir (5, 15, 30
+  İngilizceye çeviri → test. Çeviride takılırsan cümlenin başı verilir, sonra
+  kelime kutusu açılır: dokunduğun kelime yazına eklenir ve üstü çizilir,
+  "Geri al" son ekleneni çıkarır. Soru sayısı günlük süreye göre değişir (5, 15, 30
   ya da 60 dakika). Zamanın yoksa "Vaktim az" ile 5 dakikalık ders açılır.
 - **Yarıda bırakabilirsin** — her cevap anında cihaza yazılır; kaldığın adımdan
   devam edersin. Yarının dersi bugünden hazırlanır.
@@ -75,19 +85,25 @@ Tamamı: [CHANGELOG.md](CHANGELOG.md)
 - **Konuşma ve dinle-yaz** — cümle kelime kelime puanlanır; yanlış kelimeye
   dokununca okunur, zorlandıkların listelenir. Yavaş okuma düğmesi var.
 - **Yazma** — birkaç cümle yaz; hatalar işaretlenir ve Türkçe açıklanır.
-- **Kelime Rallisi** — seviyenin kelimeleriyle 60 saniyelik eşleştirme oyunu
-  (8 seviye, 480 kelime).
+- **Kelime Rallisi** — 60 saniyelik eşleştirme oyunu. Kelimeler seviyenden gelir
+  (8 seviye, 480 kelime), biraz alt seviyeden pekiştirme ve destenden birkaç
+  kart eklenir. Üç çift boşalınca yenileri karışık yerlere gelir. Karıştırdığın
+  kelimeler flash kartlarına eklenir.
 
 ### Motivasyon
 - **Seri** — gün atlarsan sıfırlanır; XP ile alınan **seri dondurma** kaçırılan
   bir günü korur. 3, 7, 14, 30… günde kutlama.
 - **XP, seviye ve 13 rozet** — "Çaylak"tan "Efsane"ye. XP ayrı saklanmaz,
   çalışma geçmişinden hesaplanır. Yeni seviye ve rozet, hangi ekranda olursan ol
-  konfeti ve kendi sesiyle gelir.
-- **Maskot Pace** — çita Pace yol gösterir, kutlar, serine göre poz değiştirir.
-- **Pace ya da Pia** — ilk açılışta (isimden tahminle önceden işaretli) ya da
-  Ayarlar'dan çalışma arkadaşını seç; renk, görseller ve metinler ona göre değişir.
-  Dokununca dolabı açılır: XP ile 6 forma.
+  konfeti, kendi sesi ve yükselen emojilerle gelir.
+- **Pace ya da Pia** — çalışma arkadaşın yol gösterir, kutlar, serine göre poz
+  değiştirir. İlk açılışta adından tahminle önceden işaretlenir (tahmin cihazda
+  yapılır); Ayarlar → Görünüm'den değiştirilir. Pia seçiliyse vurgu rengi gül,
+  kutlama afişi pembe şimşekli olur. Dokununca dolabı açılır: XP ile 6 forma.
+- **Avatar ve emojiler** — 6 kategoride 76 avatar (Hayvanlar, Yüzler, Spor,
+  Araçlar, Yiyecek, Doğa), Türkçe adla arama. Emojiler gömülü yazı tipiyle her
+  telefonda aynı görünür. Tepki emojileri Ayarlar → Görünüm'den Kapalı / Az /
+  Normal yapılabilir.
 - **Bugünkü hedef ve aylık takvim** — sıradaki adım tek dokunuşla açılır.
 - **Bildirimler** — günlük hatırlatma, günün kelimesi (09.00) ve pazar raporu
   (19.00). İlk açılışta izin istenir; sunucu kullanılmaz.
@@ -110,15 +126,15 @@ Alt çubukta 5 sekme var: **Bugün, Pratik, Program, İlerleme, Ayarlar**.
 
 | Ekran | İçerik |
 |---|---|
-| **Onboarding** | İsim → seviye (test ya da seçim) → günlük süre; sonra Pace turu |
+| **Onboarding** | İsim ve çalışma arkadaşı (Pace/Pia) → seviye (test ya da seçim) → günlük süre; sonra tanıtım turu |
 | **Bugün** | Seri, seviye, günün dersi, günlük hedef, haftanın günleri |
 | **Ders ve sonuç** | Dört adım, anında geri bildirim, skor ve tekrar listesi |
 | **Pratik** | Sohbet, Kelime Rallisi, yazma, kartlar, hikaye, konuşma, dinle-yaz |
 | **Program** | Hafta ve ay görünümü, gün ayrıntısı, telafi, arama |
 | **İlerleme** | Seri takvimi, haftalık skorlar, biten dersler; kutular dokunulabilir |
 | **Haftalık rapor** | Güçlü yönler, odak noktaları ve seviye önerisi |
-| **Profil** | Avatar, rozet vitrini, XP |
-| **Ayarlar** | Çalışma, Görünüm, Bildirimler, Verilerim, Gelişmiş, Hakkında |
+| **Profil** | 76 avatar (kategoriler, arama), rozet vitrini, XP |
+| **Ayarlar** | Çalışma, Görünüm (tema, renk, arkadaş, ses, tepki emojileri), Bildirimler, Verilerim, Gelişmiş, Hakkında |
 
 ## Kurulum
 
@@ -245,13 +261,14 @@ flutter test --tags golden --update-goldens    # görüntüleri yenile
 flutter test integration_test -d <cihaz>       # uçtan uca, temiz kurulumda
 ```
 
-400+ test. Ekran görüntüsü testleri Linux'ta üretildiği için
+420+ test. Ekran görüntüsü testleri Linux'ta üretildiği için
 diğer sistemlerde atlanır; uçtan uca test GitHub Actions'ta "Entegrasyon testi"
 iş akışıyla Android emülatöründe elle çalıştırılır. Ek kapsam: erişilebilirlik
 yönergeleri (etiket, 48 dp dokunma alanı, WCAG kontrastı), vurgu renkleri
 kontrastı, yedekleme/geri yükleme, veritabanı şeması, gizlilik (adın Gemini'ye
 gitmemesi), hazır ders havuzu, sesler (öncelik, dosya süresi ve düzeyi), uyarlanan seviye
-testi, saat sabitlenerek haftanın her günü.
+testi, Kelime Rallisi kelime listesi ve tahtası, Pace/Pia seçimi ve Türkçe
+ekleri, isimden arkadaş tahmini, saat sabitlenerek haftanın her günü.
 
 Kapsam: Gemini yanıt ayrıştırma ve yedek plana düşme, ders JSON'unun
 bozuk öğelere dayanıklı okunması, çeviri puanlaması (noktalama, büyük/küçük harf,
@@ -268,11 +285,12 @@ uçtan uca ders / onboarding / flash kart widget testleri.
 
 ```
 lib/
-  app/          tema, router, sekmeler, Pace, kutlamalar, sesler, Türkçe yardım,
-                tanıtım turu, ana ekran widget'ı
+  app/          tema, router, sekmeler, Pace/Pia, kutlamalar, sesler, emojiler,
+                Türkçe yardım, tanıtım turu, ana ekran widget'ı
   data/         drift şeması, repository, Riverpod provider'ları, Gemini servisi
                 (Firebase / kendi anahtarın), seviye testi, SM-2, rozetler,
-                bildirimler, yedekleme
+                çalışma arkadaşı, Kelime Rallisi kelimeleri, bildirimler,
+                yedekleme
   features/
     onboarding/ placement/ level_exam/        tanışma, seviye testi, sınav
     home/ lesson/ program/                    bugün, ders, takvim
@@ -281,12 +299,15 @@ lib/
     progress/ review/ profile/ wardrobe/      ilerleme, rapor, profil, dolap
     search/ settings/                         arama, ayarlar
 assets/
-  pace/ mascot/  Pace pozları, kutlama GIF'i, formalar
+  pace/ paci/    Pace'in ve Pia'nın 20'şer pozu, kutlama afişleri
+  mascot/        ruh hâli görselleri, formalar, rozetler
   sounds/        doğru, yanlış, ders bitti, rozet, seviye
   placement/     seviye testi soruları (116)
   words/         Kelime Rallisi'nin seviye kelimeleri (480)
   lessons/       internetsiz hazır dersler (24)
-  fonts/         Inter (OFL)
+  fonts/         Inter ve PaceEmoji (ikisi de OFL)
+tool/
+  emoji_font.py  yeni emoji eklenince PaceEmoji yazı tipini yeniden üretir
 ```
 
 **Teknolojiler:** Flutter · Riverpod 3 · go_router · drift + SQLite (web'de
@@ -337,6 +358,8 @@ Sürüm 1.4.3 itibarıyla tamamlananlar:
 ## Logo
 
 Logo, lime halka içindeki Pace rozetidir (`assets/mascot/pace_badge.png`).
+Pia seçiliyse uygulama içinde Pia rozeti (`assets/mascot/paci_badge.png`)
+kullanılır; dosya adları ilk adı olan "paci" ile kalır.
 Maskot pozları ve forma maskeleri `assets/mascot/` altında 1x/2x/3x
 çözünürlükte durur. Platform ikonları (`web/icons`, `android/.../mipmap-*`,
 Android 8+ uyarlanabilir ikon `mipmap-anydpi-v26`, `ios/.../AppIcon.appiconset`)
