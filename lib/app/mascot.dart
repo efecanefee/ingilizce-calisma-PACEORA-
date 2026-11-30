@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/companion.dart';
 import '../data/providers.dart';
 import '../data/wardrobe.dart';
+import 'companion_scope.dart';
 import 'motion.dart';
 
 /// Pace'in pozları. Her biri şeffaf zeminli ayrı bir görsel.
@@ -27,13 +29,23 @@ enum PaceMood {
   /// Ekran okuyucunun söyleyeceği açıklama.
   final String label;
 
-  String get asset => '${MascotAssets.dir}/$file.png';
+  String get asset => assetFor(Companion.pace);
 
   /// Formanın gri gövdesi (renklendirme maskesi).
-  String get kitMask => '${MascotAssets.dir}/${file}_kit.png';
+  String get kitMask => kitMaskFor(Companion.pace);
 
   /// Formanın lime şeritleri (renklendirme maskesi).
-  String get trimMask => '${MascotAssets.dir}/${file}_trim.png';
+  String get trimMask => trimMaskFor(Companion.pace);
+
+  String _file(Companion c) => file.replaceFirst('pace', c.filePrefix);
+
+  /// Seçili arkadaşın (Pace/Paci) bu pozdaki görseli.
+  String assetFor(Companion c) => '${MascotAssets.dir}/${_file(c)}.png';
+
+  String kitMaskFor(Companion c) => '${MascotAssets.dir}/${_file(c)}_kit.png';
+
+  String trimMaskFor(Companion c) =>
+      '${MascotAssets.dir}/${_file(c)}_trim.png';
 }
 
 abstract class MascotAssets {
@@ -44,9 +56,15 @@ abstract class MascotAssets {
 
   /// Açılışta önbelleğe alınacak görseller; ilk gösterimde "pat" diye
   /// belirmesinler.
-  static List<String> get all => [
-    badge,
-    for (final m in PaceMood.values) ...[m.asset, m.kitMask, m.trimMask],
+  static List<String> get all => allFor(Companion.pace);
+
+  static List<String> allFor(Companion c) => [
+    c.badge,
+    for (final m in PaceMood.values) ...[
+      m.assetFor(c),
+      m.kitMaskFor(c),
+      m.trimMaskFor(c),
+    ],
   ];
 }
 
@@ -63,13 +81,16 @@ class MascotPrecache extends StatefulWidget {
 
 class _MascotPrecacheState extends State<MascotPrecache> {
   var _done = false;
+  Companion? _for;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_done) return;
+    final companion = CompanionScope.of(context);
+    if (_done && _for == companion) return;
     _done = true;
-    for (final asset in MascotAssets.all) {
+    _for = companion;
+    for (final asset in MascotAssets.allFor(companion)) {
       precacheImage(AssetImage(asset), context).ignore();
     }
   }
@@ -123,15 +144,16 @@ class PaceMascot extends StatelessWidget {
       ),
     );
 
+    final companion = CompanionScope.of(context);
     final body = kit.body;
     final trim = kit.trim;
     Widget mascot = body == null && trim == null
-        ? layer(mood.asset)
+        ? layer(mood.assetFor(companion))
         : Stack(
             children: [
-              layer(mood.asset),
-              if (body != null) tinted(mood.kitMask, body),
-              if (trim != null) tinted(mood.trimMask, trim),
+              layer(mood.assetFor(companion)),
+              if (body != null) tinted(mood.kitMaskFor(companion), body),
+              if (trim != null) tinted(mood.trimMaskFor(companion), trim),
             ],
           );
 
@@ -148,7 +170,7 @@ class PaceMascot extends StatelessWidget {
     }
 
     return Semantics(
-      label: semanticLabel ?? mood.label,
+      label: semanticLabel ?? companion.say(mood.label),
       image: true,
       child: mascot,
     );
@@ -205,7 +227,10 @@ enum PacePose {
   /// Ekran okuyucunun söyleyeceği açıklama.
   final String label;
 
-  String get asset => 'assets/pace/$name.png';
+  String get asset => assetFor(Companion.pace);
+
+  /// Seçili arkadaşın (Pace/Paci) bu pozdaki görseli.
+  String assetFor(Companion c) => '${c.poseDir}/$name.png';
 }
 
 /// Kutlama afişi: ders ya da gün bitince, başarı anlarında.
@@ -231,8 +256,9 @@ class PaceSticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final companion = CompanionScope.of(context);
     Widget image = Image.asset(
-      pose.asset,
+      pose.assetFor(companion),
       height: size,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.medium,
@@ -252,6 +278,10 @@ class PaceSticker extends StatelessWidget {
             alignment: Alignment.bottomCenter,
           );
     }
-    return Semantics(label: pose.label, image: true, child: image);
+    return Semantics(
+      label: companion.say(pose.label),
+      image: true,
+      child: image,
+    );
   }
 }

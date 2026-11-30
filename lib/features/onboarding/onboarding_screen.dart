@@ -4,13 +4,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/answer_option.dart';
+import '../../app/companion_card.dart';
 import '../../app/constants.dart';
 import '../../app/logo.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
+import '../../app/splash.dart';
 import '../../app/welcome_tour.dart';
+import '../../data/companion.dart';
 import '../../data/level_check.dart';
+import '../../data/name_guess.dart';
 import '../../data/placement.dart';
 import '../../data/providers.dart';
 import '../placement/placement_screen.dart';
@@ -39,15 +43,62 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _dailyMinutes = AppConstants.defaultDailyMinutes;
   bool _submitting = false;
 
+  /// Kullanıcı arkadaşını kendisi seçtiyse addan tahmin artık değiştirmez.
+  bool _companionPicked = false;
+
+  /// Son seçim addan tahminle mi geldi (bilgi yazısı için).
+  bool _companionGuessed = false;
+
   @override
   void initState() {
     super.initState();
     // İsim boşken "Devam" pasif kalsın diye her tuşta yeniden çiz.
-    _nameController.addListener(() => setState(() {}));
+    _nameController.addListener(_nameChanged);
+    // Klavye açılış ekranı sürerken açılmasın; açılış bitince isim alanına
+    // odaklanılır.
+    if (SplashOverlay.showing.value) {
+      SplashOverlay.showing.addListener(_focusAfterSplash);
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusName());
+    }
+  }
+
+  final _nameFocus = FocusNode();
+
+  void _focusAfterSplash() {
+    if (SplashOverlay.showing.value) return;
+    SplashOverlay.showing.removeListener(_focusAfterSplash);
+    _focusName();
+  }
+
+  void _focusName() {
+    if (mounted && _step == 0) _nameFocus.requestFocus();
+  }
+
+  void _nameChanged() {
+    setState(() {});
+    if (_companionPicked) return;
+    final guess = guessCompanion(_nameController.text);
+    if (guess == null) return;
+    _companionGuessed = true;
+    if (guess != ref.read(companionProvider)) {
+      ref.read(companionProvider.notifier).choose(guess);
+    }
+  }
+
+  void _pickCompanion(Companion companion) {
+    Haptics.tap();
+    setState(() {
+      _companionPicked = true;
+      _companionGuessed = false;
+    });
+    ref.read(companionProvider.notifier).choose(companion);
   }
 
   @override
   void dispose() {
+    SplashOverlay.showing.removeListener(_focusAfterSplash);
+    _nameFocus.dispose();
     _pageController.dispose();
     _nameController.dispose();
     super.dispose();
@@ -157,7 +208,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   physics: const NeverScrollableScrollPhysics(),
                   onPageChanged: (i) => setState(() => _step = i),
                   children: [
-                    _NameStep(controller: _nameController),
+                    _NameStep(
+                      controller: _nameController,
+                      focusNode: _nameFocus,
+                      companion: ref.watch(companionProvider),
+                      guessed: _companionGuessed && !_companionPicked,
+                      onPick: _pickCompanion,
+                    ),
                     _LevelStep(
                       selected: _level,
                       onChanged: (l) => setState(() {
@@ -276,22 +333,69 @@ class _StepScaffold extends StatelessWidget {
 }
 
 class _NameStep extends StatelessWidget {
-  const _NameStep({required this.controller});
+  const _NameStep({
+    required this.controller,
+    required this.focusNode,
+    required this.companion,
+    required this.guessed,
+    required this.onPick,
+  });
 
   final TextEditingController controller;
+  final FocusNode focusNode;
+  final Companion companion;
+
+  /// Seçim addan tahminle geldi; kullanıcıya değiştirebileceği söylenir.
+  final bool guessed;
+  final ValueChanged<Companion> onPick;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return _StepScaffold(
       header: const Center(child: AnimatedPaceoraLockup()),
       title: 'Merhaba! Sana nasıl hitap edelim?',
       subtitle: 'Günlük derslerinde ve raporlarında bu ismi kullanacağız.',
-      child: TextField(
-        controller: controller,
-        autofocus: true,
-        textCapitalization: TextCapitalization.words,
-        textInputAction: TextInputAction.done,
-        decoration: const InputDecoration(hintText: 'Adın'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: controller,
+            focusNode: focusNode,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            decoration: const InputDecoration(hintText: 'Adın'),
+          ),
+          const SizedBox(height: 24),
+          Text('Çalışma arkadaşın', style: theme.textTheme.titleSmall),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final c in Companion.values) ...[
+                if (c != Companion.values.first) const SizedBox(width: 12),
+                Expanded(
+                  child: CompanionCard(
+                    companion: c,
+                    selected: c == companion,
+                    onTap: () => onPick(c),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 8),
+          AnimatedOpacity(
+            opacity: guessed ? 1 : 0,
+            duration: Motion.fast,
+            child: Text(
+              'Adına göre ${companion.displayName} seçildi; istersen '
+              'değiştirebilirsin. Ayarlar\'dan sonra da değiştirilebilir.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

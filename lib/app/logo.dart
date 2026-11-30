@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import 'companion_scope.dart';
 import 'mascot.dart';
 import 'theme.dart';
 
@@ -23,7 +24,7 @@ class PaceoraMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      LogoAssets.mark,
+      CompanionScope.of(context).badge,
       width: size,
       height: size,
       fit: BoxFit.contain,

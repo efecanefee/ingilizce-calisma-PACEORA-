@@ -85,6 +85,8 @@ Tamamı: [CHANGELOG.md](CHANGELOG.md)
   çalışma geçmişinden hesaplanır. Yeni seviye ve rozet, hangi ekranda olursan ol
   konfeti ve kendi sesiyle gelir.
 - **Maskot Pace** — çita Pace yol gösterir, kutlar, serine göre poz değiştirir.
+- **Pace ya da Paci** — ilk açılışta (isimden tahminle önceden işaretli) ya da
+  Ayarlar'dan çalışma arkadaşını seç; renk, görseller ve metinler ona göre değişir.
   Dokununca dolabı açılır: XP ile 6 forma.
 - **Bugünkü hedef ve aylık takvim** — sıradaki adım tek dokunuşla açılır.
 - **Bildirimler** — günlük hatırlatma, günün kelimesi (09.00) ve pazar raporu

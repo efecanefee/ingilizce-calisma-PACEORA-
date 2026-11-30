@@ -7,6 +7,7 @@ import '../app/constants.dart';
 import '../app/motion.dart';
 import '../app/sounds.dart';
 import '../app/theme.dart';
+import 'companion.dart';
 import 'providers.dart';
 import 'reminder_service.dart';
 
@@ -98,10 +99,17 @@ final themeModeProvider =
 
 /// Arayüz vurgu rengi. Varsayılan marka rengi lime.
 class AccentNotifier extends Notifier<AppAccent> {
+  /// Kullanıcı renk seçmediyse arkadaşa göre: Pace'te lime, Paci'de gül.
   @override
-  AppAccent build() => AppAccent.fromName(
-    ref.watch(sharedPreferencesProvider).getString(AppConstants.prefAccent),
-  );
+  AppAccent build() {
+    final stored = ref
+        .watch(sharedPreferencesProvider)
+        .getString(AppConstants.prefAccent);
+    if (stored != null) return AppAccent.fromName(stored);
+    return ref.watch(companionProvider) == Companion.paci
+        ? AppAccent.rose
+        : AppAccent.lime;
+  }
 
   Future<void> save(AppAccent accent) async {
     await ref
@@ -175,6 +183,8 @@ class ReminderNotifier extends Notifier<ReminderSettings> {
     final prefs = ref.watch(sharedPreferencesProvider);
     final minutes = prefs.getInt(AppConstants.prefReminderMinutes) ??
         AppConstants.defaultReminderMinutes;
+    // Arkadaş değişince bildirim metnindeki ad da değişsin.
+    ref.listen(companionProvider, (_, _) => resync());
     return ReminderSettings(
       enabled: prefs.getBool(AppConstants.prefReminderEnabled) ?? false,
       time: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
@@ -188,7 +198,7 @@ class ReminderNotifier extends Notifier<ReminderSettings> {
       if (!await service.requestPermission()) return false;
       await service.scheduleDaily(
         state.time,
-        content: _content,
+        content: _spoken,
         skipToday: _skipToday,
       );
     } else {
@@ -209,7 +219,7 @@ class ReminderNotifier extends Notifier<ReminderSettings> {
     if (state.enabled) {
       await ref
           .read(reminderServiceProvider)
-          .scheduleDaily(time, content: _content, skipToday: _skipToday);
+          .scheduleDaily(time, content: _spoken, skipToday: _skipToday);
     }
     state = ReminderSettings(enabled: state.enabled, time: time);
   }
@@ -219,12 +229,15 @@ class ReminderNotifier extends Notifier<ReminderSettings> {
     if (state.enabled) {
       await ref
           .read(reminderServiceProvider)
-          .scheduleDaily(state.time, content: _content, skipToday: _skipToday);
+          .scheduleDaily(state.time, content: _spoken, skipToday: _skipToday);
     }
   }
 
   ReminderContent _content = ReminderContent.fallback;
   bool _skipToday = false;
+
+  /// Bildirim metni, seçili arkadaşın adıyla (Pace/Paci).
+  ReminderContent get _spoken => _content.sayFor(ref.read(companionProvider));
 
   /// Seri değişince bildirim metnini kişiselleştirir; bugün çalışıldıysa
   /// bugünün hatırlatması atlanır.
@@ -295,6 +308,9 @@ class ExtraNotificationsNotifier extends Notifier<ExtraNotifications> {
   @override
   ExtraNotifications build() {
     final prefs = ref.watch(sharedPreferencesProvider);
+    ref.listen(companionProvider, (_, _) {
+      if (state.weekly) _scheduleWeekly();
+    });
     return ExtraNotifications(
       weekly: prefs.getBool(weeklyKey) ?? false,
       wordOfDay: prefs.getBool(wordKey) ?? false,
@@ -339,7 +355,7 @@ class ExtraNotificationsNotifier extends Notifier<ExtraNotifications> {
           body:
               'Pace bu haftanı özetledi: ne kadar çalıştın, nerede '
               'zorlandın? Bir bak!',
-        ),
+        ).sayFor(ref.read(companionProvider)),
       );
 
   /// Bir sonraki sabahın kelimesini kurar. Kelime destesi değiştikçe her

@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/providers.dart';
+import 'companion_scope.dart';
 import 'constants.dart';
 import 'mascot.dart';
 import 'motion.dart';
@@ -259,7 +260,7 @@ class _Bubble extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      step.title,
+                      context.say(step.title),
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -274,7 +275,7 @@ class _Bubble extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text(step.body, style: theme.textTheme.bodyLarge),
+              Text(context.say(step.body), style: theme.textTheme.bodyLarge),
               const SizedBox(height: 10),
               Row(
                 children: [

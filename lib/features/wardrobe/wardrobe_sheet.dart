@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/celebration.dart';
+import '../../app/companion_scope.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
 import '../../app/theme.dart';
@@ -70,7 +71,7 @@ class _WardrobeSheetState extends ConsumerState<WardrobeSheet> {
       context,
       Celebration(
         title: 'Yeni forma: ${kit.label}',
-        subtitle: 'Pace artık ${kit.label} formasını giyiyor.',
+        subtitle: context.say('Pace artık ${kit.label} formasını giyiyor.'),
         icon: Icons.checkroom_rounded,
         color: kit.trim ?? AppColors.brandLime,
         chip: '-${kit.price} XP',
@@ -106,14 +107,14 @@ class _WardrobeSheetState extends ConsumerState<WardrobeSheet> {
         child: Column(
           children: [
             Text(
-              "Pace'in dolabı",
+              context.say("Pace'in dolabı"),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'Kazandığın XP ile Pace\'e yeni formalar al.',
+              context.say('Kazandığın XP ile Pace\'e yeni formalar al.'),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),

@@ -1,5 +1,19 @@
 # Değişiklik günlüğü
 
+## Yayımlanmamış
+
+### Yeni
+- **Paci, Pace'in kız versiyonu:** İsim adımında "Çalışma arkadaşın" seçimi.
+  Yazılan isimden kız/erkek tahmini yapılır ve seçim önceden işaretlenir (tahmin
+  tamamen cihazda, hiçbir yere gönderilmez); elle seçilince tahmin karışmaz.
+  Ayarlar > Görünüm'den sonradan değiştirilebilir.
+- Paci seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
+  korunur), Paci'nin ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
+  Paci rozeti, pembe şimşekli kutlama afişi.
+- Konuşma balonları, tanıtım turu, dolap, bildirim ve erişilebilirlik
+  metinlerinde ad seçilen arkadaşa göre değişir; Türkçe ekler uyumlanır
+  (Pace'in → Paci'nin, Pace'e → Paci'ye).
+
 ## 1.4.1
 
 ### Yeni

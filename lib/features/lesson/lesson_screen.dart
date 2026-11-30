@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/celebrate_banner.dart';
+import '../../app/companion_scope.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
 import '../../app/sounds.dart';
@@ -67,7 +68,7 @@ class _PreparingView extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Pace dersini hazırlıyor…',
+              context.say('Pace dersini hazırlıyor…'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),

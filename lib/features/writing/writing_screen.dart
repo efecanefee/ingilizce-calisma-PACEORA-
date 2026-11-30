@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/companion_scope.dart';
 import '../../app/feature_colors.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
@@ -243,7 +244,7 @@ class _Editor extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2.5),
                 )
               : const Icon(Icons.spellcheck_rounded),
-          label: Text(busy ? 'Pace okuyor…' : 'Düzelt'),
+          label: Text(busy ? context.say('Pace okuyor…') : 'Düzelt'),
         ),
         const SizedBox(height: 12),
         Text(
