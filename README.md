@@ -312,6 +312,8 @@ devam edebiliyor.
 
 ## Yol haritası
 
+Sürüm 1.4.3 itibarıyla tamamlananlar:
+
 - [x] Günlük ders akışı (kelime, boşluk doldurma, çeviri, test) ve puanlama
 - [x] Hata defteri — yanlışların takibi ve sonraki derse beslenmesi
 - [x] Ayarlar: profil düzenleme, kendi Gemini anahtarın, tema
@@ -328,9 +330,9 @@ devam edebiliyor.
 - [x] Aylık takvim, telafi dersi, yazma pratiği, arama
 - [x] Uyarlanan seviye testi ve seviye atlama sınavı
 - [x] Türkçe yardım, sesler, bildirimler, Android widget'ı
-- [ ] Yayın imza anahtarı ve mağaza yayını
-- [ ] iOS ana ekran widget'ı
-- [ ] Arkadaş sistemi
+- [x] Kelime kutusunda geri al, seviyeye göre Kelime Rallisi (480 kelime), yeni sesler
+- [x] Çalışma arkadaşı seçimi: Pace ya da Pia
+- [x] Avatar kategorileri, gömülü emoji yazı tipi ve tepki emojileri
 
 ## Logo
 
