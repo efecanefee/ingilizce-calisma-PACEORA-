@@ -8,8 +8,8 @@
   tamamen cihazda, hiçbir yere gönderilmez); elle seçilince tahmin karışmaz.
   Ayarlar > Görünüm'den sonradan değiştirilebilir.
 - Paci seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
-  korunur), Paci'nin ruh hâli görselleri, 20 pozu ve rozeti, açılışta Pace
-  rozetinden Paci rozetine yumuşak geçiş, pembe şimşekli kutlama afişi.
+  korunur), Paci'nin ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
+  Paci rozeti, pembe şimşekli kutlama afişi.
 - Konuşma balonları, tanıtım turu, dolap, bildirim ve erişilebilirlik
   metinlerinde ad seçilen arkadaşa göre değişir; Türkçe ekler uyumlanır
   (Pace'in → Paci'nin, Pace'e → Paci'ye).

@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-import '../data/companion.dart';
-import 'companion_scope.dart';
 import 'logo.dart';
 import 'theme.dart';
 
@@ -156,7 +154,7 @@ class _SplashViewState extends State<_SplashView>
                     child: SizedBox.square(
                       dimension: badgeSize * 1.45,
                       child: _halo(
-                        const Center(child: _CompanionBadge(size: badgeSize)),
+                        const Center(child: PaceoraMark(size: badgeSize)),
                       ),
                     ),
                   ),
@@ -286,63 +284,4 @@ class _SplashViewState extends State<_SplashView>
             .animate()
             .fadeIn(delay: 1500.ms, duration: 700.ms)
             .slideY(begin: 0.5, end: 0, curve: Curves.easeOutCubic);
-}
-
-/// Açılıştaki rozet. Sistem ekranı her zaman Pace rozetini gösterir; Paci
-/// seçiliyse ilk kare yine Pace'tir ve kısa bir an sonra Paci rozetine
-/// yumuşakça geçilir, böylece sıçrama olmaz.
-class _CompanionBadge extends StatefulWidget {
-  const _CompanionBadge({required this.size});
-
-  final double size;
-
-  @override
-  State<_CompanionBadge> createState() => _CompanionBadgeState();
-}
-
-class _CompanionBadgeState extends State<_CompanionBadge> {
-  bool _swapped = false;
-  Timer? _timer;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final paci = CompanionScope.of(context) != Companion.pace;
-    final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (!paci || reduced) {
-      _swapped = true;
-    } else {
-      _timer ??= Timer(const Duration(milliseconds: 500), () {
-        if (mounted) setState(() => _swapped = true);
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final companion = CompanionScope.of(context);
-    final shown = _swapped ? companion : Companion.pace;
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 600),
-      switchInCurve: Curves.easeOutBack,
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: ScaleTransition(
-          scale: Tween(begin: 0.85, end: 1.0).animate(animation),
-          child: child,
-        ),
-      ),
-      child: CompanionScope(
-        key: ValueKey(shown),
-        companion: shown,
-        child: PaceoraMark(size: widget.size),
-      ),
-    );
-  }
 }
