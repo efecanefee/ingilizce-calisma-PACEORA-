@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/profile_style.dart';
+import 'app_emoji.dart';
 import 'theme.dart';
 
 /// Oyuncu avatarı: renkli daire içinde emoji, seviyeye göre metal çerçeve.
@@ -46,11 +47,7 @@ class PlayerAvatar extends StatelessWidget {
         ),
       ),
       // Emoji yazı ölçeğiyle büyümesin; daireden taşar.
-      child: Text(
-        emoji,
-        textScaler: TextScaler.noScaling,
-        style: TextStyle(fontSize: size * 0.5, height: 1.1),
-      ),
+      child: AppEmoji(emoji, points: size * 0.5),
     );
 
     return Container(

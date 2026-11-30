@@ -9,11 +9,142 @@ import 'rewards.dart';
 /// Yalnızca süs olduğu için veritabanında değil SharedPreferences'ta durur
 /// (`profile_` önekli anahtarlar; "Her şeyi sıfırla" bunları da siler).
 
-/// Seçilebilir avatarlar.
-const avatarEmojis = [
-  '🦊', '🐼', '🦉', '🐯', '🐨', '🐸', '🐙', '🦁', //
-  '🐧', '🐺', '🦄', '🐝', '🐬', '🐢', '🐱', '🐶',
+/// Seçilebilir bir avatar: emoji ve aramada eşleşen Türkçe adları.
+typedef AvatarOption = ({String emoji, String names});
+
+/// Avatar kategorileri: profil düzenleyicide sekme sekme gösterilir.
+const avatarCategories = <(String, List<AvatarOption>)>[
+  (
+    'Hayvanlar',
+    [
+      (emoji: '🦊', names: 'tilki'),
+      (emoji: '🐼', names: 'panda'),
+      (emoji: '🦉', names: 'baykuş'),
+      (emoji: '🐯', names: 'kaplan'),
+      (emoji: '🐨', names: 'koala'),
+      (emoji: '🐸', names: 'kurbağa'),
+      (emoji: '🐙', names: 'ahtapot'),
+      (emoji: '🦁', names: 'aslan'),
+      (emoji: '🐧', names: 'penguen'),
+      (emoji: '🐺', names: 'kurt'),
+      (emoji: '🦄', names: 'tek boynuzlu at unicorn'),
+      (emoji: '🐝', names: 'arı'),
+      (emoji: '🐬', names: 'yunus'),
+      (emoji: '🐢', names: 'kaplumbağa'),
+      (emoji: '🐱', names: 'kedi'),
+      (emoji: '🐶', names: 'köpek'),
+      (emoji: '🐰', names: 'tavşan'),
+      (emoji: '🐻', names: 'ayı'),
+      (emoji: '🐵', names: 'maymun'),
+      (emoji: '🦋', names: 'kelebek'),
+      (emoji: '🐳', names: 'balina'),
+      (emoji: '🦒', names: 'zürafa'),
+      (emoji: '🐘', names: 'fil'),
+      (emoji: '🦜', names: 'papağan'),
+    ],
+  ),
+  (
+    'Yüzler',
+    [
+      (emoji: '😀', names: 'gülen yüz mutlu'),
+      (emoji: '😎', names: 'güneş gözlüklü havalı'),
+      (emoji: '🤓', names: 'inek gözlüklü'),
+      (emoji: '🥳', names: 'parti kutlama'),
+      (emoji: '🤩', names: 'yıldız gözlü'),
+      (emoji: '😇', names: 'melek'),
+      (emoji: '🤠', names: 'kovboy'),
+      (emoji: '🥸', names: 'kılık değiştirmiş bıyık'),
+      (emoji: '🤖', names: 'robot'),
+      (emoji: '👽', names: 'uzaylı'),
+      (emoji: '👻', names: 'hayalet'),
+      (emoji: '😺', names: 'gülen kedi'),
+    ],
+  ),
+  (
+    'Spor',
+    [
+      (emoji: '⚽', names: 'futbol top'),
+      (emoji: '🏀', names: 'basketbol'),
+      (emoji: '🏐', names: 'voleybol'),
+      (emoji: '🎾', names: 'tenis'),
+      (emoji: '🏈', names: 'amerikan futbolu'),
+      (emoji: '⚾', names: 'beyzbol'),
+      (emoji: '🏓', names: 'masa tenisi pinpon'),
+      (emoji: '🥊', names: 'boks eldiveni'),
+      (emoji: '🏆', names: 'kupa'),
+      (emoji: '🥇', names: 'altın madalya birinci'),
+      (emoji: '🛹', names: 'kaykay'),
+      (emoji: '🏄', names: 'sörf'),
+    ],
+  ),
+  (
+    'Araçlar',
+    [
+      (emoji: '🏎️', names: 'yarış arabası araba'),
+      (emoji: '🚗', names: 'araba otomobil'),
+      (emoji: '🚙', names: 'cip suv araba'),
+      (emoji: '🏍️', names: 'motosiklet motor'),
+      (emoji: '🚀', names: 'roket'),
+      (emoji: '✈️', names: 'uçak'),
+      (emoji: '🚂', names: 'tren'),
+      (emoji: '🚲', names: 'bisiklet'),
+    ],
+  ),
+  (
+    'Yiyecek',
+    [
+      (emoji: '🍕', names: 'pizza'),
+      (emoji: '🍔', names: 'hamburger'),
+      (emoji: '🍩', names: 'donut'),
+      (emoji: '🍓', names: 'çilek'),
+      (emoji: '🍉', names: 'karpuz'),
+      (emoji: '🍦', names: 'dondurma'),
+      (emoji: '🌮', names: 'taco'),
+      (emoji: '🍣', names: 'suşi'),
+      (emoji: '🧋', names: 'bubble tea çay'),
+      (emoji: '🍫', names: 'çikolata'),
+    ],
+  ),
+  (
+    'Doğa',
+    [
+      (emoji: '🌈', names: 'gökkuşağı'),
+      (emoji: '⭐', names: 'yıldız'),
+      (emoji: '🌙', names: 'ay hilal'),
+      (emoji: '☀️', names: 'güneş'),
+      (emoji: '🔥', names: 'ateş alev'),
+      (emoji: '⚡', names: 'şimşek yıldırım'),
+      (emoji: '🌸', names: 'çiçek kiraz'),
+      (emoji: '🍀', names: 'yonca şans'),
+      (emoji: '🌊', names: 'dalga deniz'),
+      (emoji: '🪐', names: 'gezegen satürn'),
+    ],
+  ),
 ];
+
+/// Seçilebilir bütün avatarlar (kayıtlı seçimi doğrulamak için).
+final avatarEmojis = [
+  for (final (_, list) in avatarCategories) ...list.map((o) => o.emoji),
+];
+
+/// Türkçe aramada avatarları bulur (ör. "araba", "kedi"). Boş sorgu boş
+/// liste döndürür.
+List<String> searchAvatars(String query) {
+  final q = query
+      .trim()
+      .replaceAll('İ', 'i')
+      .replaceAll('I', 'ı')
+      .toLowerCase();
+  if (q.isEmpty) return const [];
+  return [
+    for (final (category, list) in avatarCategories)
+      for (final o in list)
+        if (o.names.contains(q) || category.toLowerCase().contains(q)) o.emoji,
+  ];
+}
+
+/// Son seçilen avatarlar için en fazla kaç tane tutulur.
+const recentAvatarsSize = 8;
 
 /// Avatar arka plan renkleri.
 const avatarColors = [
@@ -58,18 +189,23 @@ class ProfileStyle {
     this.colorIndex = 0,
     this.frame,
     this.showcase,
+    this.recent = const [],
   });
 
   static const emojiKey = 'profile_avatar';
   static const colorKey = 'profile_color';
   static const frameKey = 'profile_frame';
   static const showcaseKey = 'profile_showcase';
+  static const recentKey = 'profile_recent_avatars';
 
   final String emoji;
   final int colorIndex;
 
   /// null: seviyenin açtığı en iyi çerçeve kendiliğinden kullanılır.
   final AvatarFrame? frame;
+
+  /// Son seçilen avatarlar, en yenisi başta.
+  final List<String> recent;
 
   /// Kullanıcının seçtiği rozetler; null ise hiç seçim yapılmadı.
   final List<String>? showcase;
@@ -112,13 +248,21 @@ class ProfileStyleNotifier extends Notifier<ProfileStyle> {
       colorIndex: prefs.getInt(ProfileStyle.colorKey) ?? 0,
       frame: AvatarFrame.values.where((f) => f.name == frameName).firstOrNull,
       showcase: prefs.getStringList(ProfileStyle.showcaseKey),
+      recent: [
+        for (final e in prefs.getStringList(ProfileStyle.recentKey) ?? const <String>[])
+          if (avatarEmojis.contains(e)) e,
+      ],
     );
   }
 
   Future<void> setEmoji(String emoji) async {
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(ProfileStyle.emojiKey, emoji);
+    final prefs = ref.read(sharedPreferencesProvider);
+    await prefs.setString(ProfileStyle.emojiKey, emoji);
+    final recent = [
+      emoji,
+      ...?prefs.getStringList(ProfileStyle.recentKey)?.where((e) => e != emoji),
+    ].take(recentAvatarsSize).toList();
+    await prefs.setStringList(ProfileStyle.recentKey, recent);
     ref.invalidateSelf();
   }
 

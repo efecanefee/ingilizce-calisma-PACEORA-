@@ -79,6 +79,10 @@ extension PaceColorsContext on BuildContext {
 abstract class AppFonts {
   static const inter = 'Inter';
   static const emoji = 'Noto Color Emoji';
+
+  /// Uygulamadaki emojileri içeren küçük gömülü yazı tipi: bu emojiler her
+  /// telefonda aynı görünür. Listede olmayanlar sistem emojisine düşer.
+  static const appEmoji = 'PaceEmoji';
 }
 
 /// Paceora renk paleti: Graphite ve sabit marka/durum renkleri. Vurgu
@@ -177,7 +181,7 @@ ThemeData _base(Brightness brightness, AppAccent accent) {
   // üretiminde de aynı aileyle çizilir. Bulunamazsa sistem kendi seçer.
   final textTheme = ThemeData(brightness: brightness).textTheme.apply(
     fontFamily: AppFonts.inter,
-    fontFamilyFallback: const [AppFonts.emoji],
+    fontFamilyFallback: const [AppFonts.appEmoji, AppFonts.emoji],
   );
 
   return ThemeData(

@@ -9,6 +9,8 @@ import '../data/providers.dart';
 import '../data/review_request.dart';
 import '../data/rewards.dart';
 import '../data/streak_freeze.dart';
+import 'app_emoji.dart';
+import 'emoji_reaction.dart';
 import 'mascot.dart';
 import 'motion.dart';
 import 'sounds.dart';
@@ -155,7 +157,11 @@ class Celebration {
     this.art,
     this.onDismissed,
     this.sound = SoundEffect.badge,
+    this.emojis = Emojis.generic,
   });
+
+  /// Kutlamada alttan yükselen emojiler.
+  final List<String> emojis;
 
   /// Kutlama ekrana gelince çalan ses.
   final SoundEffect sound;
@@ -230,6 +236,7 @@ class _CelebrationHostState extends ConsumerState<CelebrationHost> {
           color: context.pace.accent,
           chip: 'Seviye ${game.level.level}',
           sound: SoundEffect.levelUp,
+          emojis: Emojis.levelUp,
         ),
       );
     }
@@ -242,6 +249,7 @@ class _CelebrationHostState extends ConsumerState<CelebrationHost> {
             icon: badge.icon,
             color: badge.color,
             chip: 'Rozet',
+            emojis: Emojis.newBadge,
           ),
         );
       }
@@ -283,6 +291,7 @@ class _CelebrationHostState extends ConsumerState<CelebrationHost> {
         icon: Icons.local_fire_department_rounded,
         color: AppColors.fire,
         chip: 'Seri hedefi',
+        emojis: Emojis.streakGoal,
         art: const EquippedPace(mood: PaceMood.cheer, size: 130),
         // Kullanıcı seriyle sevinirken, kutlama kapanınca bir kez sorulur.
         onDismissed: askReview
@@ -366,6 +375,7 @@ class _CelebrationView extends StatelessWidget {
             ).animate().fadeIn(duration: Motion.medium),
           ),
           const Positioned.fill(child: ConfettiBurst()),
+          Positioned.fill(child: EmojiRain(emojis: c.emojis)),
           Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),

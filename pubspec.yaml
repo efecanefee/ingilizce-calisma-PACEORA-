@@ -119,6 +119,9 @@ flutter:
         - asset: assets/fonts/Inter-BlackItalic.ttf
           weight: 900
           style: italic
+    - family: PaceEmoji
+      fonts:
+        - asset: assets/fonts/PaceEmoji.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

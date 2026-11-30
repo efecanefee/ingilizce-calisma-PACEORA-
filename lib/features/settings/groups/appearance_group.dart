@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/companion_card.dart';
+import '../../../app/emoji_reaction.dart';
 import '../../../app/motion.dart';
 import '../../../app/theme.dart';
 import '../../../data/companion.dart';
@@ -26,6 +27,7 @@ class AppearanceGroup extends ConsumerWidget {
     final accent = ref.watch(accentProvider);
     final haptics = ref.watch(hapticsProvider);
     final sounds = ref.watch(soundsProvider);
+    final reactions = ref.watch(reactionsProvider);
 
     final companion = ref.watch(companionProvider);
 
@@ -107,6 +109,25 @@ class AppearanceGroup extends ConsumerWidget {
           trailing: Switch(
             value: sounds,
             onChanged: (v) => ref.read(soundsProvider.notifier).set(v),
+          ),
+        ),
+        SettingsTile(
+          icon: Icons.emoji_emotions_rounded,
+          title: 'Tepki emojileri',
+          subtitle: switch (reactions) {
+            ReactionLevel.off => 'Kapalı',
+            ReactionLevel.calm => 'Yalnızca kutlamalarda',
+            ReactionLevel.normal => 'Cevaplarda ve kutlamalarda',
+          },
+          below: SegmentedButton<ReactionLevel>(
+            showSelectedIcon: false,
+            segments: [
+              for (final level in ReactionLevel.values)
+                ButtonSegment(value: level, label: Text(level.label)),
+            ],
+            selected: {reactions},
+            onSelectionChanged: (s) =>
+                ref.read(reactionsProvider.notifier).set(s.first),
           ),
         ),
       ],

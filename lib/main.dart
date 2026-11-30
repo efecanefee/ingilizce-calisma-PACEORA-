@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/celebration.dart';
 import 'app/companion_scope.dart';
 import 'app/constants.dart';
+import 'app/emoji_reaction.dart';
 import 'app/error_reporting.dart';
 import 'app/home_widget_sync.dart';
 import 'app/mascot.dart';
@@ -168,7 +169,8 @@ class _PaceoraAppState extends ConsumerState<PaceoraApp>
     // Titreşim ve ses tercihleri uygulama genelindeki bayrakları günceller.
     ref
       ..watch(hapticsProvider)
-      ..watch(soundsProvider);
+      ..watch(soundsProvider)
+      ..watch(reactionsProvider);
 
     final accent = ref.watch(accentProvider);
     // Hatırlatma metni seriye göre; bugün çalışıldıysa bugünkü atlanır.
@@ -197,7 +199,9 @@ class _PaceoraAppState extends ConsumerState<PaceoraApp>
           companion: ref.watch(companionProvider),
           child: SplashOverlay(
             enabled: widget.showSplash,
-            child: CelebrationHost(child: MascotPrecache(child: child!)),
+            child: CelebrationHost(
+              child: EmojiReactionHost(child: MascotPrecache(child: child!)),
+            ),
           ),
         );
       },

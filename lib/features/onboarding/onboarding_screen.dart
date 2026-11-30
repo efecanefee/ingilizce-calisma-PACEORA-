@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/answer_option.dart';
 import '../../app/companion_card.dart';
 import '../../app/constants.dart';
+import '../../app/emoji_reaction.dart';
 import '../../app/logo.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
@@ -486,6 +487,7 @@ class _LevelCheckStepState extends State<_LevelCheckStep> {
     Haptics.tap();
     final question = _preview.questions[_answers.length];
     Sounds.answer(correct: question.isCorrect(option));
+    EmojiReactions.answer(correct: question.isCorrect(option));
     setState(() => _picked = option);
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;

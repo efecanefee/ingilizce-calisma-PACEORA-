@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/constants.dart';
+import '../../app/emoji_reaction.dart';
 import '../../app/error_view.dart';
 import '../../app/mascot.dart';
 import '../../app/motion.dart';
@@ -160,6 +161,7 @@ class _MatchGameState extends ConsumerState<_MatchGame> {
       case MatchOutcome.correct:
         Haptics.success();
         Sounds.correct();
+        EmojiReactions.answer(correct: true);
         setState(() {});
         Future<void>.delayed(const Duration(milliseconds: 220), () {
           if (!mounted || _phase != _Phase.playing) return;
@@ -168,6 +170,7 @@ class _MatchGameState extends ConsumerState<_MatchGame> {
       case MatchOutcome.wrong:
         Haptics.tap();
         Sounds.wrong();
+        EmojiReactions.answer(correct: false);
         final cells = {cell, ?selectedBefore};
         setState(() {
           _wrong.addAll(cells);

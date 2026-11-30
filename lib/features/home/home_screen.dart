@@ -1640,7 +1640,7 @@ class _EmptyPlanCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Bu hafta için henüz plan yok',
+              'Bu hafta için henüz plan yok 🗓️',
               style: Theme.of(
                 context,
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),

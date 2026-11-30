@@ -160,7 +160,7 @@ class _EmptyHint extends StatelessWidget {
           const PaceSticker(PacePose.late, size: 110),
           const SizedBox(height: 12),
           Text(
-            'Henüz rapor yok. Hafta boyunca çalıştıkça rapor daha anlamlı olur.',
+            'Henüz rapor yok. Hafta boyunca çalıştıkça rapor daha anlamlı olur. 📈',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium,
           ),

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app/app_emoji.dart';
 import '../app/constants.dart';
+import '../app/emoji_reaction.dart';
 import '../app/motion.dart';
 import '../app/sounds.dart';
 import '../app/theme.dart';
@@ -164,6 +166,32 @@ class SoundsNotifier extends Notifier<bool> {
 
 final soundsProvider = NotifierProvider<SoundsNotifier, bool>(
   SoundsNotifier.new,
+);
+
+/// Tepki emojilerinin yoğunluğu (Kapalı / Az / Normal).
+class ReactionsNotifier extends Notifier<ReactionLevel> {
+  static const key = 'emoji_reactions';
+
+  @override
+  ReactionLevel build() {
+    final level = ReactionLevel.fromName(
+      ref.watch(sharedPreferencesProvider).getString(key),
+    );
+    EmojiReactions.level = level;
+    return level;
+  }
+
+  Future<void> set(ReactionLevel level) async {
+    await ref.read(sharedPreferencesProvider).setString(key, level.name);
+    EmojiReactions.level = level;
+    state = level;
+    // Seçilince nasıl göründüğünü hemen göster.
+    if (level == ReactionLevel.normal) EmojiReactions.answer(correct: true);
+  }
+}
+
+final reactionsProvider = NotifierProvider<ReactionsNotifier, ReactionLevel>(
+  ReactionsNotifier.new,
 );
 
 final hapticsProvider =
@@ -383,7 +411,7 @@ class ExtraNotificationsNotifier extends Notifier<ExtraNotifications> {
           id: NotificationIds.wordOfDay,
           at: next,
           content: ReminderContent(
-            title: 'Günün kelimesi: ${word.word}',
+            title: '${Emojis.word} Günün kelimesi: ${word.word}',
             body: '${word.meaning} — bugün bir cümlede kullanmayı dene!',
           ),
         );

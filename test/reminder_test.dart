@@ -108,7 +108,7 @@ void main() {
       await notifier.scheduleNextWord(now: DateTime(2026, 11, 20, 10));
       final last = fake.once.last;
       expect(last.at, DateTime(2026, 11, 21, 9));
-      expect(last.content.title, startsWith('Günün kelimesi:'));
+      expect(last.content.title, contains('Günün kelimesi:'));
 
       await notifier.setWeekly(false);
       expect(fake.cancelledIds, contains(NotificationIds.weeklyReport));

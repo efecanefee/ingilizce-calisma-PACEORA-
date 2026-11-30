@@ -186,7 +186,7 @@ class _EmptyView extends StatelessWidget {
             ).animate().scale(curve: Curves.elasticOut, duration: Motion.slow),
             const SizedBox(height: 16),
             Text(
-              'Hata defterin boş, harikasın!',
+              'Hata defterin boş, harikasın! 🎉',
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
