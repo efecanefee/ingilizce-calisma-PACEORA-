@@ -1,6 +1,6 @@
 # Değişiklik günlüğü
 
-## Yayımlanmamış
+## 1.4.2
 
 ### Yeni
 - **Paci, Pace'in kız versiyonu:** İsim adımında "Çalışma arkadaşın" seçimi.

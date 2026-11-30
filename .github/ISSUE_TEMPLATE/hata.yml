@@ -24,7 +24,7 @@ body:
     attributes:
       label: Uygulama sürümü
       description: Ayarlar > Hakkında > Sürüm
-      placeholder: "1.4.1"
+      placeholder: "1.4.2"
   - type: dropdown
     id: platform
     attributes:
