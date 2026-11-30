@@ -49,3 +49,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Sürüm planları ve yapılacaklar listeleri yalnızca yerelde kalır
+/docs/plan-*.md

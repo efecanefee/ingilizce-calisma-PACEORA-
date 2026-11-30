@@ -1,18 +1,28 @@
 # Değişiklik günlüğü
 
+## 1.4.3
+
+### Değişen
+- **Kız arkadaşın adı Pia:** Paci'nin adı Pia oldu. Türkçe ekler yeni ada
+  uyar (Pia'nın, Pia'ya, Pia'yla, Pia'da). Daha önce Paci'yi seçenlerin
+  seçimi korunur.
+
+### Düzeltilen
+- "Pace'li" gibi sahiplik ekleri yanlışlıkla "-yli" diye yazılabiliyordu.
+
 ## 1.4.2
 
 ### Yeni
-- **Pia, Pace'in kız arkadaşı:** İsim adımında "Çalışma arkadaşın" seçimi.
+- **Paci, Pace'in kız versiyonu:** İsim adımında "Çalışma arkadaşın" seçimi.
   Yazılan isimden kız/erkek tahmini yapılır ve seçim önceden işaretlenir (tahmin
   tamamen cihazda, hiçbir yere gönderilmez); elle seçilince tahmin karışmaz.
   Ayarlar > Görünüm'den sonradan değiştirilebilir.
-- Pia seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
-  korunur), Pia'nın ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
-  Pia rozeti, pembe şimşekli kutlama afişi.
+- Paci seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
+  korunur), Paci'nin ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
+  Paci rozeti, pembe şimşekli kutlama afişi.
 - Konuşma balonları, tanıtım turu, dolap, bildirim ve erişilebilirlik
   metinlerinde ad seçilen arkadaşa göre değişir; Türkçe ekler uyumlanır
-  (Pace'in → Pia'nın, Pace'e → Pia'ya).
+  (Pace'in → Paci'nin, Pace'e → Paci'ye).
 - **Avatar kategorileri:** Hayvanlar, Yüzler, Spor, Araçlar, Yiyecek ve Doğa
   sekmeleri; 16 avatar 76'ya çıktı.
 - **Her telefonda aynı emojiler:** Uygulamadaki emojiler küçük bir gömülü

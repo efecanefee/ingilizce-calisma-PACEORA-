@@ -8,7 +8,7 @@
 Seviyene göre haftalık program üretir, her gün ne çalışacağını söyler,
 serini (streak) takip eder. Hesap gerekmez; ilerlemen cihazında kalır.
 
-**Sürüm 1.4.2** · [Değişiklik günlüğü](CHANGELOG.md)
+**Sürüm 1.4.3** · [Değişiklik günlüğü](CHANGELOG.md)
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)
