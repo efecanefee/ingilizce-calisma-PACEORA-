@@ -1,6 +1,6 @@
 import 'companion.dart';
 
-/// Addan arkadaş önerisi: yaygın Türkçe adlar listesinden Pace mi Paci mi
+/// Addan arkadaş önerisi: yaygın Türkçe adlar listesinden Pace mi Pia mı
 /// olduğunu tahmin eder. Yalnızca öneridir; tamamen cihazda çalışır, ad
 /// hiçbir yere gönderilmez ve tahmin kaydedilmez.
 ///

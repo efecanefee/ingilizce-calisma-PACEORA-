@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/companion.dart';
 
-/// Seçili arkadaşı (Pace/Paci) ağaç boyunca taşır. Maskot ve logo
+/// Seçili arkadaşı (Pace/Pia) ağaç boyunca taşır. Maskot ve logo
 /// bileşenleri buradan okur; üstünde yoksa Pace varsayılır (testler ve
 /// önizlemeler ek kurulum gerektirmesin).
 class CompanionScope extends InheritedWidget {

@@ -6,7 +6,7 @@ import 'mascot.dart';
 import 'motion.dart';
 import 'theme.dart';
 
-/// Pace/Paci seçim kartı: arkadaşın çizimi ve adı; seçiliyse vurgu
+/// Pace/Pia seçim kartı: arkadaşın çizimi ve adı; seçiliyse vurgu
 /// renginde çerçeve ve onay işareti.
 class CompanionCard extends StatelessWidget {
   const CompanionCard({

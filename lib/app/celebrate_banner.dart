@@ -35,7 +35,7 @@ void celebrateWithBanner(
   );
 }
 
-/// Afiş: Pace'in hareketli GIF'i (Paci'de uygulama içinde çizilen
+/// Afiş: Pace'in hareketli GIF'i (Pia'da uygulama içinde çizilen
 /// afiş), hafifçe büyüyerek gelir.
 class CelebrateBannerArt extends StatelessWidget {
   const CelebrateBannerArt({super.key});
@@ -74,8 +74,8 @@ class CelebrateBannerArt extends StatelessWidget {
   }
 }
 
-/// Paci'nin kutlama afişi: koyu zeminde pembe şimşekler, neon PACEORA
-/// yazısı ve zıplayan Paci. Pace'in GIF'inin karşılığı; gerçek animasyon
+/// Pia'nın kutlama afişi: koyu zeminde pembe şimşekler, neon PACEORA
+/// yazısı ve zıplayan Pia. Pace'in GIF'inin karşılığı; gerçek animasyon
 /// gelene kadar uygulama içinde çizilir.
 class PaciBanner extends StatefulWidget {
   const PaciBanner({super.key, required this.still});
@@ -144,7 +144,7 @@ class _PaciBannerState extends State<PaciBanner>
           .moveY(begin: 0, end: -8, duration: 500.ms, curve: Curves.easeInOut);
     }
     return Semantics(
-      label: 'Paceora: şimşekler arasında Paci',
+      label: 'Paceora: şimşekler arasında Pia',
       image: true,
       excludeSemantics: true,
       child: AnimatedBuilder(

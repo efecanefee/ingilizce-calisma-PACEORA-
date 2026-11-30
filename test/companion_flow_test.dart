@@ -43,7 +43,7 @@ void main() {
       expect(prefs.getString(CompanionNotifier.key), 'paci');
     });
 
-    test('renk seçilmediyse Paci gül, Pace lime vurgu alır', () async {
+    test('renk seçilmediyse Pia gül, Pace lime vurgu alır', () async {
       final c = await _container({});
       expect(c.read(accentProvider), AppAccent.lime);
       await c.read(companionProvider.notifier).choose(Companion.paci);
@@ -63,12 +63,12 @@ void main() {
       );
       expect(
         content.sayFor(Companion.paci).body,
-        "Paci hazır! Paci'nin dolabı da.",
+        "Pia hazır! Pia'nın dolabı da.",
       );
       expect(content.sayFor(Companion.pace).body, content.body);
     });
 
-    test('Paci görselleri ayrı klasörden gelir', () {
+    test('Pia görselleri ayrı klasörden gelir', () {
       expect(
         PaceMood.cheer.assetFor(Companion.paci),
         'assets/mascot/paci_cheer.png',
@@ -107,14 +107,14 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Zeynep');
     await tester.pump();
     expect(widgetRef.read(companionProvider), Companion.paci);
-    expect(find.textContaining('Adına göre Paci seçildi'), findsOneWidget);
+    expect(find.textContaining('Adına göre Pia seçildi'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'Mehmet');
     await tester.pump();
     expect(widgetRef.read(companionProvider), Companion.pace);
 
     // Elle seçince isim değişse de seçim değişmez.
-    final paciCard = find.widgetWithText(CompanionCard, 'Paci');
+    final paciCard = find.widgetWithText(CompanionCard, 'Pia');
     await tester.ensureVisible(paciCard);
     await tester.tap(paciCard);
     await tester.pump();
@@ -156,7 +156,7 @@ void main() {
     await _advance(tester);
   });
 
-  testWidgets('CompanionScope metinleri ve maskotu Paci yapar', (tester) async {
+  testWidgets('CompanionScope metinleri ve maskotu Pia yapar', (tester) async {
     late String said;
     await tester.pumpWidget(
       MaterialApp(
@@ -171,7 +171,7 @@ void main() {
         ),
       ),
     );
-    expect(said, "Paci'nin dolabı");
+    expect(said, "Pia'nın dolabı");
     final image = tester.widget<Image>(find.byType(Image).first);
     expect((image.image as AssetImage).assetName, contains('paci_'));
   });

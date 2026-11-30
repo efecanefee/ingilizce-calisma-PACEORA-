@@ -39,7 +39,7 @@ enum PaceMood {
 
   String _file(Companion c) => file.replaceFirst('pace', c.filePrefix);
 
-  /// Seçili arkadaşın (Pace/Paci) bu pozdaki görseli.
+  /// Seçili arkadaşın (Pace/Pia) bu pozdaki görseli.
   String assetFor(Companion c) => '${MascotAssets.dir}/${_file(c)}.png';
 
   String kitMaskFor(Companion c) => '${MascotAssets.dir}/${_file(c)}_kit.png';
@@ -229,7 +229,7 @@ enum PacePose {
 
   String get asset => assetFor(Companion.pace);
 
-  /// Seçili arkadaşın (Pace/Paci) bu pozdaki görseli.
+  /// Seçili arkadaşın (Pace/Pia) bu pozdaki görseli.
   String assetFor(Companion c) => '${c.poseDir}/$name.png';
 }
 

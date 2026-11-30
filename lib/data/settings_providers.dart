@@ -101,7 +101,7 @@ final themeModeProvider =
 
 /// Arayüz vurgu rengi. Varsayılan marka rengi lime.
 class AccentNotifier extends Notifier<AppAccent> {
-  /// Kullanıcı renk seçmediyse arkadaşa göre: Pace'te lime, Paci'de gül.
+  /// Kullanıcı renk seçmediyse arkadaşa göre: Pace'te lime, Pia'da gül.
   @override
   AppAccent build() {
     final stored = ref
@@ -264,7 +264,7 @@ class ReminderNotifier extends Notifier<ReminderSettings> {
   ReminderContent _content = ReminderContent.fallback;
   bool _skipToday = false;
 
-  /// Bildirim metni, seçili arkadaşın adıyla (Pace/Paci).
+  /// Bildirim metni, seçili arkadaşın adıyla (Pace/Pia).
   ReminderContent get _spoken => _content.sayFor(ref.read(companionProvider));
 
   /// Seri değişince bildirim metnini kişiselleştirir; bugün çalışıldıysa

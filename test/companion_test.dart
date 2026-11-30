@@ -6,17 +6,22 @@ void main() {
     expect(Companion.pace.say("Pace'in dolabı"), "Pace'in dolabı");
   });
 
-  test('Paci: ad ve Türkçe ekler uyar, Paceora dokunulmaz', () {
+  test('Pia: ad ve Türkçe ekler uyar, Paceora dokunulmaz', () {
     const c = Companion.paci;
-    expect(c.say("Pace'in dolabı"), "Paci'nin dolabı");
-    expect(c.say("Pace'in dolabını aç"), "Paci'nin dolabını aç");
-    expect(c.say("Pace'e söyle"), "Paci'ye söyle");
-    expect(c.say("Pace'i giydir"), "Paci'yi giydir");
-    expect(c.say("Pace'le çalış"), "Paci'yle çalış");
-    expect(c.say("Pace'den bir ipucu"), "Paci'den bir ipucu");
-    expect(c.say('Merhaba, ben Pace!'), 'Merhaba, ben Paci!');
-    expect(c.say('Pace diyor ki: selam'), 'Paci diyor ki: selam');
-    expect(c.say('Paceora: Pace hazır'), 'Paceora: Paci hazır');
-    expect(c.say('Pace’in yeri'), 'Paci’nin yeri');
+    expect(c.say("Pace'in dolabı"), "Pia'nın dolabı");
+    expect(c.say("Pace'in dolabını aç"), "Pia'nın dolabını aç");
+    expect(c.say("Pace'e söyle"), "Pia'ya söyle");
+    expect(c.say("Pace'i giydir"), "Pia'yı giydir");
+    expect(c.say("Pace'le çalış"), "Pia'yla çalış");
+    expect(c.say("Pace'li kutlama"), "Pia'lı kutlama");
+    expect(c.say("Pace'den bir ipucu"), "Pia'dan bir ipucu");
+    expect(c.say("Pace'de kalsın"), "Pia'da kalsın");
+    expect(c.say("Pace'te dur"), "Pia'da dur");
+    expect(c.say('Merhaba, ben Pace!'), 'Merhaba, ben Pia!');
+    expect(c.say('Pace diyor ki: selam'), 'Pia diyor ki: selam');
+    expect(c.say('Paceora: Pace hazır'), 'Paceora: Pia hazır');
+    expect(c.say('Pace’in yeri'), 'Pia’nın yeri');
+    // Pace'in kendi metinleri değişmez.
+    expect(Companion.pace.say("Pace'in dolabı"), "Pace'in dolabı");
   });
 }

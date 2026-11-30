@@ -3,16 +3,16 @@
 ## 1.4.2
 
 ### Yeni
-- **Paci, Pace'in kız versiyonu:** İsim adımında "Çalışma arkadaşın" seçimi.
+- **Pia, Pace'in kız arkadaşı:** İsim adımında "Çalışma arkadaşın" seçimi.
   Yazılan isimden kız/erkek tahmini yapılır ve seçim önceden işaretlenir (tahmin
   tamamen cihazda, hiçbir yere gönderilmez); elle seçilince tahmin karışmaz.
   Ayarlar > Görünüm'den sonradan değiştirilebilir.
-- Paci seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
-  korunur), Paci'nin ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
-  Paci rozeti, pembe şimşekli kutlama afişi.
+- Pia seçiliyse: varsayılan vurgu gül rengi (kullanıcının seçtiği renk
+  korunur), Pia'nın ruh hâli görselleri, 20 pozu ve rozeti, açılış animasyonunda
+  Pia rozeti, pembe şimşekli kutlama afişi.
 - Konuşma balonları, tanıtım turu, dolap, bildirim ve erişilebilirlik
   metinlerinde ad seçilen arkadaşa göre değişir; Türkçe ekler uyumlanır
-  (Pace'in → Paci'nin, Pace'e → Paci'ye).
+  (Pace'in → Pia'nın, Pace'e → Pia'ya).
 - **Avatar kategorileri:** Hayvanlar, Yüzler, Spor, Araçlar, Yiyecek ve Doğa
   sekmeleri; 16 avatar 76'ya çıktı.
 - **Her telefonda aynı emojiler:** Uygulamadaki emojiler küçük bir gömülü
